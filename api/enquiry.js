@@ -1,4 +1,3 @@
-const BUDGETS = new Set(["50L–1Cr", "1Cr–2Cr", "2Cr+"]);
 const MODELS = new Set(["Franchise store", "Shop-in-shop", "Open to either"]);
 const trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -8,8 +7,8 @@ export function validate(body) {
   if (body.website || body.consent !== "yes") return null;
   const name = clean(body.name,80), phone = clean(body.phone,10), city = clean(body.city,80);
   if (name.length < 2 || city.length < 2 || typeof body.phone !== "string" || !/^[6-9]\d{9}$/.test(body.phone.trim()) ||
-    !BUDGETS.has(body.budget) || !MODELS.has(body.model)) return null;
-  return { name, phone: "+91" + phone, city, budget: body.budget, model: body.model,
+    !MODELS.has(body.model)) return null;
+  return { name, phone: "+91" + phone, city, model: body.model,
     consent: true, source: "Ekaani franchise landing page",
     ...Object.fromEntries(trackingKeys.map(key => [key, clean(body[key],300)]).filter(([,value]) => value)) };
 }
@@ -25,7 +24,7 @@ export default async function handler(req, res) {
   catch { return res.status(400).json({error:"Invalid form submission."}); }
   if (JSON.stringify(body || {}).length > 5000) return res.status(413).json({error:"Submission is too large."});
   const lead = validate(body);
-  if (!lead) return res.status(400).json({ error:"Please check your name, mobile number, city, budget, business model and consent." });
+  if (!lead) return res.status(400).json({ error:"Please check your name, mobile number, city, business model and consent." });
   const endpoint = process.env.LEAD_WEBHOOK_URL;
   if (!endpoint || !endpoint.startsWith("https://")) return res.status(503).json({error:"Enquiries are temporarily unavailable. Please try again later."});
   try {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2eb">
-  <meta name="description" content="Enquire about an Ekaani franchise or shop-in-shop opportunity. Minimum investment starts at ₹50 lakh.">
+  <meta name="description" content="Enquire about an Ekaani franchise or shop-in-shop opportunity.">
   <title>Partner with Ekaani | Franchise Enquiry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,6 @@
       <header class="intro">
         <h1 id="title">Partner with Ekaani</h1>
         <p>Bring luxury gifting to your city.</p>
-        <div class="investment"><span>Minimum investment</span><strong>₹50 lakh onwards</strong></div>
       </header>
 
       <form id="franchise-form" action="/api/enquiry" method="post">
@@ -30,21 +29,10 @@
             <span>Mobile number</span>
             <div class="phone-wrap"><span class="dial" aria-hidden="true">+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="Indian mobile number, 10 digits" placeholder="10-digit number" maxlength="10" pattern="[6-9][0-9]{9}" required></div>
           </label>
-          <div class="field-row">
-            <label class="field">
-              <span>Preferred city</span>
-              <input name="city" type="text" autocomplete="address-level2" placeholder="Enter city" maxlength="80" required>
-            </label>
-            <label class="field">
-              <span>Investment budget</span>
-              <select name="budget" required>
-                <option value="" disabled selected>Select budget</option>
-                <option value="50L–1Cr">₹50L–₹1Cr</option>
-                <option value="1Cr–2Cr">₹1Cr–₹2Cr</option>
-                <option value="2Cr+">₹2Cr+</option>
-              </select>
-            </label>
-          </div>
+          <label class="field">
+            <span>Preferred city</span>
+            <input name="city" type="text" autocomplete="address-level2" placeholder="Enter city" maxlength="80" required>
+          </label>
           <label class="field">
             <span>Preferred business model</span>
             <select name="model" required>

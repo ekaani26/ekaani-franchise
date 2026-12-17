@@ -17,13 +17,9 @@ body { margin: 0; color: var(--ink); background: var(--page); }
 .intro { text-align: center; margin-bottom: 25px; }
 h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(34px, 7vw, 46px); line-height: .99; letter-spacing: -.035em; }
 .intro > p { margin: 9px 0 18px; font-size: 14px; color: var(--muted); line-height: 1.4; }
-.investment { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-block: 1px solid var(--line); padding: 10px 0; font-size: 13px; }
-.investment span { color: var(--muted); }
-.investment strong { font-weight: 700; white-space: nowrap; }
 .fields { display: grid; gap: 15px; }
 .field { min-width: 0; display: grid; gap: 5px; }
 .field > span { font-size: 12px; font-weight: 700; line-height: 1.2; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 input:not([type=checkbox]), select { width: 100%; min-width: 0; height: 45px; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; padding: 0 11px; outline-offset: 2px; }
 input::placeholder { color: #888479; opacity: 1; }
 select { appearance: none; padding-right: 27px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2367635a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
@@ -60,7 +56,6 @@ input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px s
   .enquiry { padding: 17px 17px 13px; }
   .intro { margin-bottom: 13px; }
   .intro > p { margin: 5px 0 10px; font-size: 13px; }
-  .investment { padding-block: 8px; font-size: 12px; }
   .fields { gap: 9px; }
   .field { gap: 4px; }
   input:not([type=checkbox]), select, .phone-wrap { height: 41px; }
@@ -69,7 +64,6 @@ input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px s
   .privacy { margin-top: 8px; }
 }
 @media (max-width: 340px) {
-  .field-row { gap: 8px; }
   .field > span { font-size: 11px; }
   input:not([type=checkbox]), select { padding-left: 8px; font-size: 16px; }
   select { padding-right: 20px; background-position: right 4px center; }
