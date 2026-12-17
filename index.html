@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="Enquire about an Ekaani franchise or shop-in-shop opportunity. Minimum investment starts at ₹50 lakh.">
+  <title>Partner with Ekaani | Franchise Enquiry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="enquiry" aria-labelledby="title">
+      <header class="intro">
+        <h1 id="title">Partner with Ekaani</h1>
+        <p>Bring luxury gifting to your city.</p>
+        <div class="investment"><span>Minimum investment</span><strong>₹50 lakh onwards</strong></div>
+      </header>
+
+      <form id="franchise-form" action="/api/enquiry" method="post">
+        <div class="fields">
+          <label class="field">
+            <span>Full name</span>
+            <input name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" required>
+          </label>
+          <label class="field">
+            <span>Mobile number</span>
+            <div class="phone-wrap"><span class="dial" aria-hidden="true">+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="Indian mobile number, 10 digits" placeholder="10-digit number" maxlength="10" pattern="[6-9][0-9]{9}" required></div>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Preferred city</span>
+              <input name="city" type="text" autocomplete="address-level2" placeholder="Enter city" maxlength="80" required>
+            </label>
+            <label class="field">
+              <span>Investment budget</span>
+              <select name="budget" required>
+                <option value="" disabled selected>Select budget</option>
+                <option value="50L–1Cr">₹50L–₹1Cr</option>
+                <option value="1Cr–2Cr">₹1Cr–₹2Cr</option>
+                <option value="2Cr+">₹2Cr+</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Preferred business model</span>
+            <select name="model" required>
+              <option value="" disabled selected>Select business model</option>
+              <option>Franchise store</option>
+              <option>Shop-in-shop</option>
+              <option>Open to either</option>
+            </select>
+          </label>
+        </div>
+        <div class="trap" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent">
+          <input name="consent" type="checkbox" value="yes" required>
+          <span>I agree to be contacted by Ekaani about this franchise enquiry.</span>
+        </label>
+        <button class="submit" type="submit"><span>Request a consultation</span><span aria-hidden="true">→</span></button>
+        <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <div class="success" id="success" role="status" tabindex="-1" hidden>
+        <span class="check" aria-hidden="true">✓</span>
+        <h2>Thank you for your interest.</h2>
+        <p>Your enquiry has been received. Our franchise team will contact you to discuss the opportunity.</p>
+      </div>
+      <footer class="privacy">Your information is used only to respond to your enquiry.</footer>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
