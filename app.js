@@ -7,6 +7,16 @@
   const success = document.querySelector("#success");
   let pending = false;
   const submissionId = crypto.randomUUID();
+  // Start the function and warm its network connection during form entry.
+  // This is best-effort only, does not write a lead, and never delays submission.
+  let warmed = false;
+  const warm = () => {
+    if (warmed) return;
+    warmed = true;
+    fetch(form.action, { method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(3000) }).catch(() => {});
+  };
+  form.addEventListener("focusin", warm, { once: true });
+  form.addEventListener("input", warm, { once: true });
   phone.addEventListener("input", () => {
     let value = phone.value.replace(/\D/g, "");
     if (value.length === 12 && value.startsWith("91")) value = value.slice(2);
@@ -23,7 +33,8 @@
     if (pending || !form.reportValidity()) return;
     pending = true;
     button.disabled = true;
-    button.querySelector("span").textContent = "Submitting…";
+    button.querySelector("span").textContent = "Saving your enquiry…";
+    form.setAttribute("aria-busy", "true");
     message.hidden = true;
     try {
       const data = { ...Object.fromEntries(new FormData(form)), ...tracking, submission_id: submissionId };
@@ -45,6 +56,7 @@
       message.hidden = false;
     } finally {
       pending = false; button.disabled = false;
+      form.removeAttribute("aria-busy");
       button.querySelector("span").textContent = "Request a consultation";
     }
   });

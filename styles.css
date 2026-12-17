@@ -15,7 +15,8 @@ body { margin: 0; color: var(--ink); background: var(--page); }
 .page { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; }
 .enquiry { width: min(100%, 480px); background: var(--paper); border: 1px solid var(--line); padding: 38px 38px 27px; }
 .intro { text-align: center; margin-bottom: 25px; }
-.brand-logo { width: 120px; height: 46px; object-fit: cover; object-position: center; display: block; margin: 0 auto 13px; }
+.brand-lockup { position: relative; width: 160px; height: 81px; overflow: hidden; margin: 0 auto 10px; mix-blend-mode: multiply; }
+.brand-logo { position: absolute; width: 248px; max-width: none; height: auto; left: 50%; top: 50%; transform: translate(-50%, -49%); display: block; }
 h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(34px, 7vw, 46px); line-height: .99; letter-spacing: -.035em; }
 .intro > p { margin: 9px 0 18px; font-size: 14px; color: var(--muted); line-height: 1.4; }
 .fields { display: grid; gap: 15px; }
@@ -47,6 +48,8 @@ input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px s
   .page { padding: 12px; }
   .enquiry { padding: 25px 22px 18px; }
   .intro { margin-bottom: 19px; }
+  .brand-lockup { width: 146px; height: 74px; margin-bottom: 8px; }
+  .brand-logo { width: 228px; }
   .intro > p { margin: 7px 0 14px; }
   .fields { gap: 12px; }
   .consent { margin: 13px 0; }
@@ -56,7 +59,8 @@ input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px s
   .page { padding: 8px; }
   .enquiry { padding: 17px 17px 13px; }
   .intro { margin-bottom: 13px; }
-  .brand-logo { margin-bottom: 9px; }
+  .brand-lockup { width: 127px; height: 64px; margin-bottom: 7px; }
+  .brand-logo { width: 198px; }
   .intro > p { margin: 5px 0 10px; font-size: 13px; }
   .fields { gap: 9px; }
   .field { gap: 4px; }

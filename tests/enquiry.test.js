@@ -63,3 +63,23 @@ test("does not follow or forward the token to untrusted destinations", async()=>
   await assert.rejects(deliverLead("https://script.google.com/macros/s/test_deploy/exec","test-secret",lead,async()=>{count++;return new Response(null,{status:302,headers:{location:"https://example.com/steal"}})}));
   assert.equal(count,1);
 });
+
+test("warmup sends no lead data or secret and follows no redirect", async()=>{
+  const {warmSheetConnection}=await import("../api/enquiry.js");
+  let calls=0;
+  await warmSheetConnection("https://script.google.com/macros/s/test_deploy/exec",async(url,options)=>{
+    calls++;
+    assert.equal(options.method,"HEAD");
+    assert.equal(options.redirect,"manual");
+    assert.equal(options.body,undefined);
+    assert.equal(options.headers,undefined);
+    return new Response(null,{status:302,headers:{location:"https://script.googleusercontent.com/macros/echo"}});
+  });
+  assert.equal(calls,1);
+  await warmSheetConnection("https://example.com/steal",async()=>{calls++;});
+  assert.equal(calls,1);
+});
+test("warmup failure does not change normal submission handling", async()=>{
+  const {warmSheetConnection}=await import("../api/enquiry.js");
+  await warmSheetConnection("https://script.google.com/macros/s/test_deploy/exec",async()=>{throw new Error("timeout");});
+});

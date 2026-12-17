@@ -52,12 +52,31 @@ export async function deliverLead(endpoint, token, lead, fetcher = fetch) {
   return result;
 }
 
+// Warm the Google connection without sending a token, payload, or invoking doPost.
+let lastWarm = 0;
+export async function warmSheetConnection(endpoint, fetcher = fetch) {
+  if (!googleScriptUrl(endpoint)) return;
+  try {
+    const response = await fetcher(endpoint, {
+      method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(1500)
+    });
+    await response.body?.cancel();
+  } catch { /* Warmup is optional; actual POST still performs normal delivery. */ }
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  if (req.method !== "POST") { res.setHeader("Allow","POST"); return res.status(405).json({error:"Method not allowed."}); }
   if (req.headers.origin && req.headers.origin !== "https://" + req.headers.host && req.headers.origin !== "http://" + req.headers.host) {
     return res.status(403).json({error:"Invalid request origin."});
   }
+  if (req.method === "HEAD") {
+    if (Date.now() - lastWarm > 60000) {
+      lastWarm = Date.now();
+      await warmSheetConnection(process.env.LEAD_WEBHOOK_URL);
+    }
+    return res.status(204).end();
+  }
+  if (req.method !== "POST") { res.setHeader("Allow","POST, HEAD"); return res.status(405).json({error:"Method not allowed."}); }
   let body;
   try { body = typeof req.body === "string" ? JSON.parse(req.body) : req.body; }
   catch { return res.status(400).json({error:"Invalid form submission."}); }
@@ -71,7 +90,9 @@ export default async function handler(req, res) {
     return res.status(503).json({error:"Enquiries are temporarily unavailable. Please try again later."});
   }
   try {
+    const started = Date.now();
     await deliverLead(endpoint, token, lead);
+    res.setHeader("Server-Timing", "sheet;dur=" + (Date.now() - started));
     return res.status(200).json({success:true,enquiry_id:lead.submission_id});
   } catch {
     console.warn("Franchise lead delivery did not receive a storage confirmation.");
