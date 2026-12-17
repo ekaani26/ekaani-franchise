@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-const MODELS = new Set(["Franchise store", "Shop-in-shop", "Open to either"]);
+const MODELS = new Set(["Franchise store", "Home based franchise"]);
 const trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

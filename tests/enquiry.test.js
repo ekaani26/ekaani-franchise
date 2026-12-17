@@ -83,3 +83,10 @@ test("warmup failure does not change normal submission handling", async()=>{
   const {warmSheetConnection}=await import("../api/enquiry.js");
   await warmSheetConnection("https://script.google.com/macros/s/test_deploy/exec",async()=>{throw new Error("timeout");});
 });
+
+test("supports exactly the two new franchise options", () => {
+  assert.equal(validate({...valid,model:"Franchise store"}).model,"Franchise store");
+  assert.equal(validate({...valid,model:"Home based franchise"}).model,"Home based franchise");
+  assert.equal(validate({...valid,model:"Shop-in-shop"}),null);
+  assert.equal(validate({...valid,model:"Open to either"}),null);
+});

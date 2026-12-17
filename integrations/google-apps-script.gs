@@ -14,7 +14,8 @@ function doPost(e) {
   if (!expected || expected.length < 32 || !constantTimeEqual_(expected, actual)) return reply({success:false});
   const id = String(data.submission_id || "");
   const name = String(data.name || "").trim(), city = String(data.city || "").trim(), phone = String(data.phone || "");
-  const models = ["Franchise store", "Shop-in-shop", "Open to either"];
+  // Keep previous options accepted during the website deployment transition.
+  const models = ["Franchise store", "Home based franchise", "Shop-in-shop", "Open to either"];
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ||
       name.length < 2 || name.length > 80 || city.length < 2 || city.length > 80 ||
       !/^\+91[6-9][0-9]{9}$/.test(phone) || !models.includes(data.model) || data.consent !== true) {
