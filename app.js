@@ -6,6 +6,7 @@
   const message = document.querySelector("#form-message");
   const success = document.querySelector("#success");
   let pending = false;
+  const submissionId = crypto.randomUUID();
   phone.addEventListener("input", () => {
     let value = phone.value.replace(/\D/g, "");
     if (value.length === 12 && value.startsWith("91")) value = value.slice(2);
@@ -25,10 +26,10 @@
     button.querySelector("span").textContent = "Submitting…";
     message.hidden = true;
     try {
-      const data = { ...Object.fromEntries(new FormData(form)), ...tracking };
+      const data = { ...Object.fromEntries(new FormData(form)), ...tracking, submission_id: submissionId };
       const response = await fetch(form.action, {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data), signal: AbortSignal.timeout(15000)
+        body: JSON.stringify(data), signal: AbortSignal.timeout(22000)
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.success !== true) {
