@@ -56,12 +56,15 @@ export async function deliverLead(endpoint, token, lead, fetcher = fetch) {
 let lastWarm = 0;
 export async function warmSheetConnection(endpoint, fetcher = fetch) {
   if (!googleScriptUrl(endpoint)) return;
-  try {
-    const response = await fetcher(endpoint, {
-      method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(1500)
+  // Only connect to the two fixed origins; never execute the webhook, send credentials,
+  // or follow a redirect during warmup. The real submission still waits for the sheet.
+  const origins = ["https://script.google.com/", "https://script.googleusercontent.com/"];
+  await Promise.allSettled(origins.map(async origin => {
+    const response = await fetcher(origin, {
+      method: "HEAD",redirect: "manual",signal: AbortSignal.timeout(1500)
     });
     await response.body?.cancel();
-  } catch { /* Warmup is optional; actual POST still performs normal delivery. */ }
+  }));
 }
 
 export default async function handler(req, res) {

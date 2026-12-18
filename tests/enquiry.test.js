@@ -66,18 +66,18 @@ test("does not follow or forward the token to untrusted destinations", async()=>
 
 test("warmup sends no lead data or secret and follows no redirect", async()=>{
   const {warmSheetConnection}=await import("../api/enquiry.js");
-  let calls=0;
+  let requested=[];
   await warmSheetConnection("https://script.google.com/macros/s/test_deploy/exec",async(url,options)=>{
-    calls++;
+    requested.push(String(url));
     assert.equal(options.method,"HEAD");
     assert.equal(options.redirect,"manual");
     assert.equal(options.body,undefined);
     assert.equal(options.headers,undefined);
     return new Response(null,{status:302,headers:{location:"https://script.googleusercontent.com/macros/echo"}});
   });
-  assert.equal(calls,1);
-  await warmSheetConnection("https://example.com/steal",async()=>{calls++;});
-  assert.equal(calls,1);
+  assert.deepEqual(requested.sort(),["https://script.google.com/","https://script.googleusercontent.com/"]);
+  await warmSheetConnection("https://example.com/steal",async()=>{requested.push("unexpected");});
+  assert.equal(requested.length,2);
 });
 test("warmup failure does not change normal submission handling", async()=>{
   const {warmSheetConnection}=await import("../api/enquiry.js");
@@ -150,4 +150,15 @@ test("Apps Script appends B2C notes to column P, adds the header and preserves r
   const noNotes=validate({...valid,model:"Franchise store"});
   assert.equal(ctx.doPost({postData:{contents:JSON.stringify({...noNotes,webhook_token:token})}}).success,true);
   assert.equal(rows[2][15],"");
+});
+
+test("page-critical styles and script are inline and match their editable source", async()=>{
+  const {readFileSync}=await import("node:fs");
+  const source=name=>readFileSync(new URL("../"+name,import.meta.url),"utf8").trim();
+  const html=source("index.html");
+  assert.equal(html.match(/<style id="page-styles">([\s\S]*?)<\/style>/)[1].trim(),source("styles.css"));
+  assert.equal(html.match(/<script id="page-script">([\s\S]*?)<\/script>/)[1].trim(),source("app.js"));
+  assert.equal(html.includes("fonts.googleapis.com"),false);
+  assert.equal(html.includes("fonts.gstatic.com"),false);
+  assert.ok(html.includes("name=\"notes\""));
 });

@@ -1,3 +1,20 @@
+/* Self-hosted Google Fonts; SIL Open Font Licenses in /assets/fonts/. */
+@font-face {
+  font-family: Arimo;
+  src: url("/assets/fonts/arimo-latin-v1.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F,U+2000-206F,U+20A0-20CF,U+2190-21FF,U+2713,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/assets/fonts/cormorant-garamond-600-latin-v1.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E,U+00A0,U+2010-2027,U+FFFD;
+}
 :root {
   color-scheme: light;
   --ink: #292720;
@@ -43,7 +60,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-message { margin: 10px 0 0; color: #9c2e21; font-size: 12px; line-height: 1.4; }
 .success { text-align: center; padding: 32px 0; }
-.success h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 32px; line-height: 1; margin: 14px 0 9px; }
+.success h2 { font-weight: 600; font-family: "Cormorant Garamond", Georgia, serif; font-size: 32px; line-height: 1; margin: 14px 0 9px; }
 .success p { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0; }
 .check { display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; width: 42px; height: 42px; color: #355b3e; font-size: 23px; }
 @media (max-width: 540px) {

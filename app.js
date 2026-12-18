@@ -15,6 +15,7 @@
     warmed = true;
     fetch(form.action, { method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(3000) }).catch(() => {});
   };
+  form.addEventListener("pointerdown", warm, { once: true, passive: true, capture: true });
   form.addEventListener("focusin", warm, { once: true });
   form.addEventListener("input", warm, { once: true });
   phone.addEventListener("input", () => {

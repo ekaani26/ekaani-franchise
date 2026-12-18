@@ -1,6 +1,6 @@
 # Ekaani franchise enquiry
 
-A lightweight, branded, mobile-first one-screen franchise enquiry. Google Fonts: Cormorant Garamond and Arimo. Four required contact and preference fields, optional Notes (up to 300 characters), plus consent. Models: Franchise store, Home based franchise and B2C.
+A lightweight, branded, mobile-first one-screen franchise enquiry. Locally hosted, compressed Google Fonts: Cormorant Garamond and Arimo (SIL OFL; see assets/fonts licenses). Four required contact and preference fields, optional Notes (up to 300 characters), plus consent. Models: Franchise store, Home based franchise and B2C.
 
 ## Google Sheets delivery
 
@@ -14,4 +14,4 @@ The browser emits `franchise_lead_submitted` into the data layer only after serv
 
 ## Development
 
-`npm test` runs built-in Node validation and delivery tests. For visual preview, use `python -m http.server 8000` from the repository root. The API requires Vercel or a compatible serverless runtime.
+`npm test` runs built-in Node validation and delivery tests. Edit `styles.css` and `app.js`, then run `npm run sync:page` to inline them in `index.html` without a blocking stylesheet or script request. For visual preview, use `python -m http.server 8000` from the repository root. The API requires Vercel or a compatible serverless runtime.
