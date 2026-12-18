@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-const MODELS = new Set(["Franchise store", "Home based franchise"]);
+const MODELS = new Set(["Franchise store", "Home based franchise", "B2C"]);
 const trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
 const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -12,7 +12,7 @@ export function validate(body) {
   if (name.length < 2 || city.length < 2 || typeof body.phone !== "string" || !/^[6-9]\d{9}$/.test(body.phone.trim()) ||
     !MODELS.has(body.model)) return null;
   if (body.submission_id !== undefined && (typeof body.submission_id !== "string" || !uuid.test(body.submission_id))) return null;
-  return { name, phone: "+91" + phone, city, model: body.model,
+  return { name, phone: "+91" + phone, city, model: body.model, notes: clean(body.notes,300),
     consent: true, source: "Ekaani franchise landing page",
     submission_id: body.submission_id || randomUUID(),
     ...Object.fromEntries(trackingKeys.map(key => [key, clean(body[key],300)]).filter(([,value]) => value)) };
@@ -46,7 +46,7 @@ export async function deliverLead(endpoint, token, lead, fetcher = fetch) {
   }
   if (!response.ok) throw new Error("Sheet delivery rejected");
   const result = await response.json();
-  if (result?.success !== true || result?.enquiry_id !== lead.submission_id) {
+  if (result?.success !== true || result?.enquiry_id !== lead.submission_id || (lead.notes && result?.notes_saved !== true)) {
     throw new Error("Sheet did not confirm persistence");
   }
   return result;

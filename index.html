@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2eb">
-  <meta name="description" content="Enquire about an Ekaani franchise store or home-based franchise opportunity.">
+  <meta name="description" content="Enquire about an Ekaani franchise store, home-based franchise or B2C opportunity.">
   <title>Partner with Ekaani | Franchise Enquiry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
   <main class="page">
@@ -40,13 +40,18 @@
               <option value="" disabled selected>Select business model</option>
               <option>Franchise store</option>
               <option>Home based franchise</option>
+              <option>B2C</option>
             </select>
+          </label>
+          <label class="field">
+            <span>Notes <span class="optional">(optional)</span></span>
+            <textarea name="notes" rows="2" maxlength="300" placeholder="Anything you’d like to share?"></textarea>
           </label>
         </div>
         <div class="trap" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent">
           <input name="consent" type="checkbox" value="yes" required>
-          <span>I agree to be contacted by Ekaani about this franchise enquiry.</span>
+          <span>I agree to be contacted by Ekaani about this enquiry.</span>
         </label>
         <button class="submit" type="submit"><span>Request a consultation</span><span aria-hidden="true">→</span></button>
         <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
@@ -55,7 +60,7 @@
       <div class="success" id="success" role="status" tabindex="-1" hidden>
         <span class="check" aria-hidden="true">✓</span>
         <h2>Thank you!</h2>
-        <p>Your franchise enquiry has been received. Our team will contact you shortly to discuss the opportunity.</p>
+        <p>Your enquiry has been received. Our team will contact you shortly to discuss the opportunity.</p>
       </div>
       <footer class="privacy">Your information is used only to respond to your enquiry.</footer>
     </section>

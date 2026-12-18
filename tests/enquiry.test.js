@@ -84,9 +84,70 @@ test("warmup failure does not change normal submission handling", async()=>{
   await warmSheetConnection("https://script.google.com/macros/s/test_deploy/exec",async()=>{throw new Error("timeout");});
 });
 
-test("supports exactly the two new franchise options", () => {
+test("supports exactly the three new business-model options", () => {
   assert.equal(validate({...valid,model:"Franchise store"}).model,"Franchise store");
   assert.equal(validate({...valid,model:"Home based franchise"}).model,"Home based franchise");
+  assert.equal(validate({...valid,model:"B2C"}).model,"B2C");
   assert.equal(validate({...valid,model:"Shop-in-shop"}),null);
   assert.equal(validate({...valid,model:"Open to either"}),null);
+});
+
+test("notes are optional, preserved and bounded", () => {
+  assert.equal(validate(valid).notes,"");
+  assert.equal(validate({...valid,model:"B2C",notes:"  Interested in gifting  "}).notes,"Interested in gifting");
+  assert.equal(validate({...valid,notes:"x".repeat(400)}).notes.length,300);
+  assert.equal(validate({...valid,notes:123}).notes,"");
+});
+test("notes are delivered and must be acknowledged by the Sheets webhook", async()=>{
+  const {deliverLead}=await import("../api/enquiry.js");
+  const lead=validate({...valid,model:"B2C",notes:"Wedding gift enquiry"});
+  const endpoint="https://script.google.com/macros/s/test_deploy/exec";
+  const token="test-secret";
+  await assert.rejects(deliverLead(endpoint,token,lead,async()=>Response.json({success:true,enquiry_id:lead.submission_id})));
+  const ack=await deliverLead(endpoint,token,lead,async(_url,options)=>{
+    const payload=JSON.parse(options.body);
+    assert.equal(payload.model,"B2C");
+    assert.equal(payload.notes,"Wedding gift enquiry");
+    return Response.json({success:true,enquiry_id:lead.submission_id,notes_saved:true});
+  });
+  assert.equal(ack.notes_saved,true);
+});
+
+test("Apps Script appends B2C notes to column P, adds the header and preserves retries", async()=>{
+  const {readFileSync}=await import("node:fs");
+  const {runInNewContext}=await import("node:vm");
+  const rows=[["Enquiry ID"]];const token="x".repeat(40);
+  const getRange=(row,col=1,n=1,m=1)=>{
+    if(row==="A1"){row=1;col=1;} if(row==="P1"){row=1;col=16;}
+    const get=(r,c)=>rows[r-1]?.[c-1]??"";
+    const set=(r,c,v)=>{rows[r-1]??=[];rows[r-1][c-1]=v;};
+    const range={
+      getValue:()=>get(row,col),setValue:v=>{set(row,col,v);return range;},isBlank:()=>Array.from({length:n},(_,i)=>get(row+i,col)).every(v=>v===""),
+      getRow:()=>row,setNumberFormat:()=>range,
+      setValues:values=>{values.forEach((record,i)=>record.forEach((v,j)=>set(row+i,col+j,v)));return range;},
+      createTextFinder:id=>({matchEntireCell:()=>({findNext:()=>{const i=rows.findIndex((r,i)=>i>=row-1&&i<row-1+n&&r[col-1]===id);return i<0?null:{getRow:()=>i+1};}})})
+    };
+    return range;
+  };
+  const sheet={getRange,getLastRow:()=>rows.length,getMaxRows:()=>1000};
+  const ctx={
+    ContentService:{MimeType:{JSON:"JSON"},createTextOutput:t=>({setMimeType:()=>JSON.parse(t)})},
+    PropertiesService:{getScriptProperties:()=>({getProperty:k=>k==="LEAD_WEBHOOK_TOKEN"?token:"sheet"})},
+    LockService:{getScriptLock:()=>({tryLock:()=>true,hasLock:()=>true,releaseLock(){}})},
+    SpreadsheetApp:{openById:()=>({getSheetByName:()=>sheet}),flush(){}},
+    Utilities:{formatDate:()=>"2026-12-18 13:00:00"}
+  };
+  const src=readFileSync(new URL("../integrations/google-apps-script.gs",import.meta.url),"utf8");
+  runInNewContext(src,ctx);
+  const input=validate({...valid,model:"B2C",notes:"=not a spreadsheet formula"});
+  const request={postData:{contents:JSON.stringify({...input,webhook_token:token})}};
+  assert.equal(ctx.doPost(request).notes_saved,true);
+  assert.equal(rows[0][15],"Notes");
+  assert.equal(rows[1][5],"B2C");
+  assert.equal(rows[1][15],"'=not a spreadsheet formula");
+  assert.equal(ctx.doPost(request).notes_saved,true);
+  assert.equal(rows.length,2);
+  const noNotes=validate({...valid,model:"Franchise store"});
+  assert.equal(ctx.doPost({postData:{contents:JSON.stringify({...noNotes,webhook_token:token})}}).success,true);
+  assert.equal(rows[2][15],"");
 });
